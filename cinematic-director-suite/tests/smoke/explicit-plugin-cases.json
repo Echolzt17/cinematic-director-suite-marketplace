@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "E01",
+      "category": "explicit-orchestrator",
+      "explicit_skill": "cinematic-director-suite:cinematic-director",
+      "request": "设计一个8秒镜头：男孩在废弃车站看到远处巨大的影子，先停步再抬头，没有台词，不需要平台提示词。",
+      "intended_route": [
+        "cinematic-director",
+        "cinematic-composition-director",
+        "emotion-to-performance"
+      ],
+      "expected_status": "READY"
+    },
+    {
+      "id": "E02",
+      "category": "explicit-composition",
+      "explicit_skill": "cinematic-director-suite:cinematic-composition-director",
+      "request": "只设计这个山谷画面的机位、焦段和前中后景层次，没有人物、台词或平台输出。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "E03",
+      "category": "explicit-performance",
+      "explicit_skill": "cinematic-director-suite:emotion-to-performance",
+      "request": "构图和摄影机都保持，只设计她听见门外脚步后停住呼吸、转动视线和握紧手指的可见反应。",
+      "intended_route": ["emotion-to-performance"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "E04",
+      "category": "explicit-dialogue",
+      "explicit_skill": "cinematic-director-suite:dialogue-emotion-director",
+      "request": "只设计‘你还是来了。’这句台词的声音说法，要平静但压着失望，不改原文。",
+      "intended_route": ["dialogue-emotion-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "E05",
+      "category": "explicit-adapter",
+      "explicit_skill": "cinematic-director-suite:jimeng-seedance-director",
+      "request": "导演方案已批准：固定35mm中景，人物站位和光线全部锁定，人物缓慢回头，6秒。只转换成Seedance 2.0提示词。",
+      "intended_route": ["jimeng-seedance-director"],
+      "expected_status": "READY"
+    }
+  ]
+}

@@ -29,6 +29,12 @@ def run_case(case: dict[str, Any], output_dir: Path, session_root: Path) -> dict
     session_dir.mkdir(parents=True, exist_ok=True)
     final_path = case_dir / "final.json"
     trace_path = case_dir / "trace.jsonl"
+    explicit_instruction = ""
+    if case.get("explicit_skill"):
+        explicit_instruction = (
+            f"本项是显式调用验证：必须从已安装 Plugin 使用 "
+            f"${case['explicit_skill']} 作为入口；仍然只路由实际需要的下游专业层。"
+        )
     prompt = (
         "请把下面内容当作一个真实用户的电影导演请求直接处理。"
         "使用当前 Codex 会话中实际可用的已安装 Skill；不要读取项目测试文件，"
@@ -36,6 +42,7 @@ def run_case(case: dict[str, Any], output_dir: Path, session_root: Path) -> dict
         "selected_skills 只记录本次实际采用的 Skill；skipped_skills 记录明确跳过的专业层；"
         "routing_reason 只写可审计的结构化理由。"
         "即使请求只需一个专业层，也要用 director_package 中的 N/A/空对象保持交接字段清楚。"
+        f"{explicit_instruction}"
         f"\n\nSMOKE_ID: {case_id}\nUSER REQUEST:\n{case['request']}"
     )
     command = [
@@ -71,6 +78,7 @@ def run_case(case: dict[str, Any], output_dir: Path, session_root: Path) -> dict
         "id": case_id,
         "category": case["category"],
         "request": case["request"],
+        "explicit_skill": case.get("explicit_skill"),
         "intended_route": case["intended_route"],
         "actual_route": actual_route,
         "expected_status": case["expected_status"],
