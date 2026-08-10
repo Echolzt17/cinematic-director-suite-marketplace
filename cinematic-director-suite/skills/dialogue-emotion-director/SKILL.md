@@ -1,6 +1,6 @@
 ---
 name: dialogue-emotion-director
-description: 将既有台词、剧情语境与潜台词转换为真实克制的可听声音表演，控制语气、音量、语速、Voice Pacing、发声力度、可听气息、句内停顿、重音、音高走势、句尾和声音转折。用于用户明确询问一句台词、旁白、内心独白或画外音应该怎么说，审查声音表演，或 Cinematic Director Suite 已提供 Director Intent、Character State、Performance Core、Visual Rhythm 与 Dialogue 并要求生成 Voice Core 时。不得改写台词原文、镜头、构图、Spatial Blocking、场景、Visual Rhythm 总结构或可见表演；跨越声音与其他专业层的完整任务由 cinematic-director 编排。
+description: 将既有台词、剧情语境与潜台词转换为真实克制的可听声音表演，控制语气、音量、语速、Voice Pacing、发声力度、可听气息、句内停顿、重音、音高走势、句尾和声音转折。用于用户明确询问一句台词、旁白、内心独白或画外音应该怎么说，审查声音表演，或 Cinematic Director Suite 已提供 Director Intent、Character State、Performance Core、Visual Rhythm 与 Dialogue 并要求生成 Voice Core 时。若用户给出的说话窗口与要求的台词声音时长互斥，必须由 cinematic-director 同时路由 Visual Rhythm Owner cinematic-composition-director 与本 Skill，返回 VOICE_TIMING_CONFLICT；不得只把它当成纯声音任务。不得改写台词原文、镜头、构图、Spatial Blocking、场景、Visual Rhythm 总结构或可见表演；跨越声音与其他专业层的完整任务由 cinematic-director 编排。
 ---
 
 # 台词情绪声音导演

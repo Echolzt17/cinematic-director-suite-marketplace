@@ -1,6 +1,6 @@
 ---
 name: cinematic-director
-description: 作为 Cinematic Director Suite 的总导演、路由器与系统质量控制器，协调电影构图、可见人物表演、台词声音表演和即梦/Seedance执行适配。用于一个请求跨越两个以上专业层、要求完整电影镜头或镜头组设计、需要建立/验证 Director Package、处理跨 Skill 或用户硬约束冲突、执行端到端导演工作流，或要求从导演方案一直交付到 Seedance Prompt 时；也用于用户只给出“敬畏、紧张、压迫”等抽象感受而未说明应由构图还是人物表演承担，或同一字段出现“摄影机不动但推进”“人物原地不动但走近”等互斥要求时。纯构图、纯人物表演、纯台词说法或已有合法 Director Package 的单纯平台转换应直接使用对应专业 Skill，不为“流程完整”无意义调用全部模块。
+description: 作为 Cinematic Director Suite 的总导演、路由器与系统质量控制器，协调电影构图、可见人物表演、台词声音表演和即梦/Seedance执行适配。用于一个请求跨越两个以上专业层、要求完整电影镜头或镜头组设计、需要建立/验证 Director Package、处理跨 Skill 或用户硬约束冲突、执行端到端导演工作流，或要求从导演方案一直交付到 Seedance Prompt 时；也用于用户只给出“敬畏、紧张、压迫”等抽象感受而未说明应由构图还是人物表演承担，同一字段出现“摄影机不动但推进”“人物原地不动但走近”等互斥要求，或既定说话窗口与所需台词时长互斥时。台词窗口冲突必须同时路由 Visual Rhythm Owner cinematic-composition-director 与 Voice Pacing Owner dialogue-emotion-director。纯构图、纯人物表演、纯台词说法或已有合法 Director Package 的单纯平台转换应直接使用对应专业 Skill，不为“流程完整”无意义调用全部模块。
 ---
 
 # Cinematic Director

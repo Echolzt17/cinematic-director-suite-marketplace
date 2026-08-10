@@ -1,6 +1,6 @@
 ---
 name: cinematic-composition-director
-description: 以电影导演与摄影指导的决策流程设计、诊断、评分和重构电影画面与镜头，并产出平台无关 Director Core。用于用户明确要求电影构图、空间调度、景别、机位、焦段、透视、镜头语言、摄影机运动、视觉叙事、Visual Rhythm、分镜、巨物尺度、物理光影、连续性、单变量修改或锁定审计时。只问人物怎样表演时使用 emotion-to-performance，只问台词怎样说时使用 dialogue-emotion-director；跨越两个以上专业层，或同一 Camera、Motion、Blocking 字段存在互斥硬要求时由 cinematic-director 编排并使用本 Skill 审计。本 Skill 不把“推进”擅自改成“变焦”等未授权替代，不细化人物微表演、不设计台词声音、不编译 Seedance Prompt，也不用于宣传片、广告、纪录片、社交媒体或通用短视频生产。
+description: 以电影导演与摄影指导的决策流程设计、诊断、评分和重构电影画面与镜头，并产出平台无关 Director Core。用于用户明确要求电影构图、空间调度、景别、机位、焦段、透视、镜头语言、摄影机运动、视觉叙事、Visual Rhythm、分镜、巨物尺度、物理光影、连续性、单变量修改或锁定审计时。只问人物怎样表演时使用 emotion-to-performance，只问台词怎样说时使用 dialogue-emotion-director；跨越两个以上专业层，同一 Camera、Motion、Blocking 字段存在互斥硬要求，或既定说话窗口与台词声音所需时长互斥时，由 cinematic-director 编排并使用本 Skill 审计 Visual Rhythm。本 Skill 不把“推进”擅自改成“变焦”等未授权替代，不细化人物微表演、不设计台词声音、不编译 Seedance Prompt，也不用于宣传片、广告、纪录片、社交媒体或通用短视频生产。
 ---
 
 # Movie Director Skill v2

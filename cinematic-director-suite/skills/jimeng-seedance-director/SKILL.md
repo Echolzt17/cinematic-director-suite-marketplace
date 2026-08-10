@@ -11,7 +11,7 @@ description: 作为 Jimeng / Seedance Platform Execution Adapter，把已批准�
 
 ## 调用模式与输入合同
 
-- `STANDALONE`：用户已有确定镜头、分镜或旧提示词时完成平台转换/修复；先冻结其中可识别的艺术事实。缺少会导致重新导演的必要输入时返回 `NEEDS_UPSTREAM_DECISION`，不自行补构图。
+- `STANDALONE`：用户已有确定镜头、分镜或旧提示词时完成平台转换/修复；先冻结其中可识别的艺术事实。缺少会导致重新导演的必要输入时返回 `NEEDS_UPSTREAM_DECISION`，不自行补构图。若输入完整且已批准，但明确超过所选平台硬能力边界，直接返回 `PLATFORM_LIMITATION`；不得把明确平台限制降格为泛化的上游待决策。
 - `SUITE`：输入含 Director Package 或调用方为 `$cinematic-director`。读取 [Director Package Contract](../../shared/director-package/contract.md)、[Ownership Matrix](../../shared/contracts/ownership-matrix.json) 与 [Conflict Protocol](../../shared/contracts/conflict-protocol.md)，只写 `platform_constraints / adapter_output / module_results.adapter`。不得横向调用专业 Skill。
 
 同时支持两种任务：
