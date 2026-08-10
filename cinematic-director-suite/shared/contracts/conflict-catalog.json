@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "conflicts": [
+    {"id": "AUDIT-01", "conflict": "emotion-to-performance 的自动情绪触发过宽，与构图请求碰撞", "source": "emotion-to-performance description", "fix": "改为明确表演请求或 Suite 已路由时触发，并排除镜头字段", "test": "tests/routing/test_routing.py", "result": "PASS"},
+    {"id": "AUDIT-02", "conflict": "rhythm 在构图、表演与声音层含义重叠", "source": "三个专业 Skill", "fix": "拆分 Visual Rhythm / Performance Micro Timing / Voice Pacing 并设唯一 Owner", "test": "tests/conflicts/test_conflicts.py", "result": "PASS"},
+    {"id": "AUDIT-03", "conflict": "专业 Skill 存在横向调用或退回语句，可能形成循环", "source": "四个 Skill 的协作段落", "fix": "Suite Mode 统一返回 RESULT / CONFLICT / NEEDS_UPSTREAM_DECISION，由总导演单向调度", "test": "tests/adversarial/test_adversarial.py", "result": "PASS"},
+    {"id": "AUDIT-04", "conflict": "Jimeng Adapter 在无构图 Skill 时自行设计构图和光场", "source": "jimeng-seedance-director", "fix": "改为缺失 Director Core 时返回 NEEDS_UPSTREAM_DECISION", "test": "tests/conflicts/test_conflicts.py", "result": "PASS"},
+    {"id": "AUDIT-05", "conflict": "Performance 的整体行动可能改变 Spatial Blocking", "source": "emotion-to-performance", "fix": "限定为授权路径内的行动质感；越界返回 PERFORMANCE_CONFLICT", "test": "tests/conflicts/test_conflicts.py", "result": "PASS"},
+    {"id": "AUDIT-06", "conflict": "Voice Pacing 可能挤占或改写 Visual Rhythm", "source": "dialogue-emotion-director", "fix": "Voice 只控制句内相对节奏，时长不足返回 VOICE_TIMING_CONFLICT", "test": "tests/conflicts/test_conflicts.py", "result": "PASS"},
+    {"id": "AUDIT-07", "conflict": "Adapter 降载可能反向修改机位、焦段或上游表演", "source": "jimeng-seedance-director", "fix": "只允许 platform_constraints/adapter_output 写入并校验 change_log", "test": "tests/contracts/test_director_package.py", "result": "PASS"},
+    {"id": "AUDIT-08", "conflict": "Director Package schema 的 change_log 定义缺少闭合括号，导致 schema 文档不可解析", "source": "shared/schemas/director-package.schema.json", "fix": "修复 JSON 结构并新增全量 JSON 解析回归", "test": "tests/regression/test_standalone_and_plugin.py", "result": "PASS"}
+  ]
+}

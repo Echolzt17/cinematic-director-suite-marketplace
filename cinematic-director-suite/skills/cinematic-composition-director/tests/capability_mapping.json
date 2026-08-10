@@ -1,0 +1,74 @@
+[
+  {
+    "old_capability": "先叙事、再构图，明确第一/第二主体与环境功能",
+    "decision": "IMPROVE",
+    "new_module": "Director Intent Compression + Composition Plan",
+    "reason": "保留成熟判断，并增加唯一主目标、成功证据和结构化输出。"
+  },
+  {
+    "old_capability": "用户锁定、参考图职责和正式资产优先级",
+    "decision": "IMPROVE",
+    "new_module": "Constraint / Asset Lock",
+    "reason": "扩展为 LOCKED/VARIABLE/DERIVED/FORBIDDEN 与变量隔离。"
+  },
+  {
+    "old_capability": "机位、景别、焦段感、透视和前中后景设计",
+    "decision": "MERGE",
+    "new_module": "Composition Plan + Shot Grammar",
+    "reason": "知识保留在 composition-systems，决定统一进入可执行镜头结构。"
+  },
+  {
+    "old_capability": "摄影机与主体双轨、起止构图和动态光场",
+    "decision": "MERGE",
+    "new_module": "Shot Grammar + Visual Rhythm + Continuity",
+    "reason": "从动态参考升级为每个视频镜头的必经接口。"
+  },
+  {
+    "old_capability": "物理实景光源链与反打光向连续",
+    "decision": "KEEP",
+    "new_module": "Cinematic Knowledge + Quality Gate / Light Logic",
+    "reason": "现有物理链成熟，作为专业知识与硬检查保留。"
+  },
+  {
+    "old_capability": "巨物的尺度参照、透视、遮挡和物理落点",
+    "decision": "IMPROVE",
+    "new_module": "Scene Patterns + Intent Success Evidence + Scale Logic Gate",
+    "reason": "增加可见尺度定律和单变量放大不带动机位的隔离检查。"
+  },
+  {
+    "old_capability": "分镜10分制评分、硬伤和修改授权门槛",
+    "decision": "KEEP",
+    "new_module": "Storyboard Scoring + Director Quality Gate",
+    "reason": "评分授权协议完整，继续独立于平台可实现性。"
+  },
+  {
+    "old_capability": "横竖画幅真正重构而非裁切",
+    "decision": "KEEP",
+    "new_module": "Composition Systems",
+    "reason": "仍是电影画幅设计能力，但不再以社交内容用途触发。"
+  },
+  {
+    "old_capability": "情绪转可见表演与真实光线可见性回查",
+    "decision": "IMPROVE",
+    "new_module": "Performance Visibility Contract + emotion-to-performance 专业分权",
+    "reason": "保持表演独立作者权，同时让 Director Core 明确戏剧触发、反应优先级、可见身体通道、景别与余韵接口。"
+  },
+  {
+    "old_capability": "台词情绪声音与音画共同事件同步",
+    "decision": "KEEP",
+    "new_module": "dialogue-emotion-director 专业分权",
+    "reason": "保持声音表演独立权威，由平台适配器做绝对时间对齐。"
+  },
+  {
+    "old_capability": "即梦模型选择、素材绑定、字数与提示词格式",
+    "decision": "MOVE",
+    "new_module": "Jimeng / Seedance Output Adapter",
+    "reason": "平台规则从导演核心剥离，防止反向控制导演逻辑。"
+  },
+  {
+    "old_capability": "特定社交账号的旅行/商业短片方法与产品、宣传片、自媒体触发",
+    "decision": "REMOVE",
+    "new_module": "Environment Narrative in Scene Patterns（仅迁移通用电影方法）",
+    "reason": "账号模仿、产品和宣传片范围不属于电影导演核心；仅保留环境参与叙事、景别呼吸与自然光等可迁移机制。"
+  }
+]

@@ -1,0 +1,8 @@
+interface:
+  display_name: "电影导演决策系统 v2"
+  short_description: "压缩导演意图、锁定变量并设计构图、镜头与视觉节奏"
+  default_prompt: "使用 $cinematic-composition-director 将当前电影画面需求转成带锁定表、构图计划、镜头语法与质量闸门的 Director Core。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

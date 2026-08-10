@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.cinematic-director-suite/schemas/director-package.schema.json",
+  "title": "Cinematic Director Suite Director Package",
+  "type": "object",
+  "required": [
+    "schema_version", "package_id", "revision", "project", "scene", "shot",
+    "director_intent", "narrative_function", "success_evidence", "constraints",
+    "assets", "composition", "shot_grammar", "rhythm", "lighting",
+    "spatial_continuity", "blocking", "character_state", "performance_core",
+    "dialogue", "voice_core", "platform_constraints", "output_target",
+    "adapter_output", "conflicts", "module_results", "change_log", "quality_status", "trace"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "package_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "project": {"type": "object"},
+    "scene": {"type": "object"},
+    "shot": {"type": "object"},
+    "director_intent": {"type": "object", "required": ["primary_goal", "narrative_function"], "properties": {"primary_goal": {"type": "string", "minLength": 1}, "narrative_function": {"type": "string", "minLength": 1}}},
+    "narrative_function": {"type": "string", "minLength": 1},
+    "success_evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "constraints": {"type": "object", "required": ["locked", "variable", "derived", "forbidden"], "properties": {"locked": {"type": "object"}, "variable": {"type": "object"}, "derived": {"type": "object"}, "forbidden": {"type": "object"}}},
+    "assets": {"type": "array"},
+    "composition": {"type": "object"},
+    "shot_grammar": {"type": "object"},
+    "rhythm": {"type": "object"},
+    "lighting": {"type": "object"},
+    "spatial_continuity": {"type": "object"},
+    "blocking": {"type": "object"},
+    "character_state": {"type": "object", "required": ["spatial", "performance"], "properties": {"spatial": {"type": "object"}, "performance": {"type": "object"}}},
+    "performance_core": {"$ref": "#/$defs/stage"},
+    "dialogue": {"type": "object"},
+    "voice_core": {"$ref": "#/$defs/stage"},
+    "platform_constraints": {"type": "object"},
+    "output_target": {"type": "object", "required": ["type", "execution_variables", "artistic_core", "non_negotiable_results"], "properties": {"type": {"enum": ["DIRECTOR_PLAN", "SHOT_LIST", "STORYBOARD_BRIEF", "IMAGE", "SEEDANCE_PROMPT", "VOICE_ONLY", "PERFORMANCE_ONLY"]}, "execution_variables": {"type": "array", "items": {"type": "string"}}, "artistic_core": {"type": "array", "items": {"type": "string"}}, "non_negotiable_results": {"type": "array", "items": {"type": "string"}}}},
+    "adapter_output": {"$ref": "#/$defs/stage"},
+    "conflicts": {"type": "array", "items": {"type": "object", "required": ["code", "source_module", "field", "status", "resolution_owner"]}},
+    "module_results": {"type": "object"},
+    "change_log": {"type": "array", "items": {"type": "object", "required": ["module", "paths"], "properties": {"module": {"type": "string"}, "paths": {"type": "array", "items": {"type": "string"}}}}},
+    "quality_status": {"type": "object"},
+    "trace": {"type": "object", "required": ["mode", "visited_modules", "call_depth"], "properties": {"mode": {"enum": ["SUITE", "STANDALONE"]}, "visited_modules": {"type": "array", "items": {"type": "string"}}, "call_depth": {"type": "integer", "minimum": 0, "maximum": 5}}}
+  },
+  "$defs": {
+    "stage": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["PENDING", "READY", "N/A", "CONFLICT"]}}}
+  }
+}

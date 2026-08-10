@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "module_write_prefixes": {
+    "cinematic-director": [
+      "schema_version", "package_id", "revision", "project", "scene", "shot",
+      "dialogue", "output_target", "conflicts",
+      "quality_status", "trace", "module_results.cinematic_director"
+    ],
+    "cinematic-composition-director": [
+      "director_intent", "narrative_function", "success_evidence", "constraints",
+      "assets", "composition", "shot_grammar", "rhythm", "lighting",
+      "spatial_continuity", "blocking", "character_state.spatial",
+      "module_results.composition"
+    ],
+    "emotion-to-performance": [
+      "performance_core", "character_state.performance", "module_results.performance"
+    ],
+    "dialogue-emotion-director": [
+      "voice_core", "module_results.dialogue"
+    ],
+    "jimeng-seedance-director": [
+      "platform_constraints", "adapter_output", "module_results.adapter"
+    ]
+  },
+  "variables": [
+    {"field": "final_routing", "owner": "cinematic-director", "consumers": [], "advisers": ["cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"]},
+    {"field": "dialogue_text", "owner": "cinematic-director", "consumers": ["dialogue-emotion-director", "jimeng-seedance-director"], "advisers": []},
+    {"field": "director_intent", "owner": "cinematic-composition-director", "consumers": ["emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director", "cinematic-director"], "advisers": []},
+    {"field": "camera_lens_composition", "owner": "cinematic-composition-director", "consumers": ["emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"], "advisers": ["cinematic-director"]},
+    {"field": "visual_rhythm", "owner": "cinematic-composition-director", "consumers": ["emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"], "advisers": ["cinematic-director"]},
+    {"field": "spatial_blocking", "owner": "cinematic-composition-director", "consumers": ["emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"], "advisers": []},
+    {"field": "visible_performance", "owner": "emotion-to-performance", "consumers": ["dialogue-emotion-director", "jimeng-seedance-director", "cinematic-director"], "advisers": ["cinematic-composition-director"]},
+    {"field": "performance_micro_timing", "owner": "emotion-to-performance", "consumers": ["dialogue-emotion-director", "jimeng-seedance-director"], "advisers": ["cinematic-composition-director"]},
+    {"field": "voice_performance", "owner": "dialogue-emotion-director", "consumers": ["jimeng-seedance-director", "cinematic-director"], "advisers": ["emotion-to-performance"]},
+    {"field": "voice_pacing", "owner": "dialogue-emotion-director", "consumers": ["jimeng-seedance-director"], "advisers": ["cinematic-composition-director"]},
+    {"field": "platform_formatting", "owner": "jimeng-seedance-director", "consumers": ["cinematic-director"], "advisers": []},
+    {"field": "absolute_platform_timing", "owner": "jimeng-seedance-director", "consumers": ["cinematic-director"], "advisers": ["cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director"]},
+    {"field": "system_quality_gate", "owner": "cinematic-director", "consumers": [], "advisers": ["cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"]}
+  ]
+}

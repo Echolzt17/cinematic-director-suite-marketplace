@@ -1,0 +1,103 @@
+{
+  "version": "2.0",
+  "intent": {
+    "primary_goal": "只放大人物，同时保持原构图",
+    "narrative_function": "提高人物的视觉权重",
+    "success_evidence": [
+      "人物占比增加",
+      "机位、焦段、背景、透视与光向不变"
+    ]
+  },
+  "constraints": {
+    "locked": {
+      "camera_position": "原机位",
+      "lens": "原焦段",
+      "background": "原背景",
+      "perspective": "原透视",
+      "lighting": "原光向"
+    },
+    "variable": {
+      "subject_scale": "人物占画面比例增加"
+    },
+    "derived": {
+      "contact_shadow": {
+        "source": "subject_scale",
+        "consequence": "人物脚下接触面积与阴影贴合随尺度更新",
+        "limit": "不改变主光方向和环境投影"
+      }
+    },
+    "forbidden": {
+      "camera_drift": "摄影机不得移动"
+    }
+  },
+  "composition_plan": {
+    "narrative_purpose": "提高人物视觉权重而不重构画面",
+    "subject_hierarchy": "人物第一主体，环境功能保持",
+    "spatial_relationship": "人物世界站位与前后层次不变",
+    "scale_relationship": "人物占比增加，环境参照保持",
+    "camera_position": "原机位",
+    "lens_perspective": "原焦段与透视",
+    "light_relationship": "原物理光源与世界方向"
+  },
+  "shots": [
+    {
+      "id": "01",
+      "narrative_function": "保持观察关系并提高人物权重",
+      "shot_size": "MS",
+      "camera_position": "原机位",
+      "camera_motion": "static"
+    }
+  ],
+  "rhythm_plan": {
+    "duration": 8,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3.5,
+        "change_signals": ["建立原空间与人物关系"]
+      },
+      {
+        "start": 3.5,
+        "end": 6.5,
+        "change_signals": ["人物动作使更大占比可读"]
+      },
+      {
+        "start": 6.5,
+        "end": 8,
+        "change_signals": ["保留结束构图与余韵"]
+      }
+    ]
+  },
+  "continuity": {
+    "axis_side": "原轴线侧",
+    "light_world_direction": "原世界方向"
+  },
+  "quality_gate": {
+    "intent_fidelity": {"status": "PASS", "evidence": "人物权重提高"},
+    "lock_integrity": {"status": "PASS", "evidence": "五项锁定未改变"},
+    "composition_integrity": {"status": "PASS", "evidence": "只有人物占比变化"},
+    "spatial_continuity": {"status": "PASS", "evidence": "世界站位保持"},
+    "scale_logic": {"status": "PASS", "evidence": "接触阴影为受控推导"},
+    "camera_logic": {"status": "PASS", "evidence": "静态机位与原焦段一致"},
+    "light_logic": {"status": "PASS", "evidence": "世界光向保持"},
+    "rhythm": {"status": "PASS", "evidence": "三段均有变化"},
+    "prompt_pollution": {"status": "PASS", "evidence": "没有新增设计"},
+    "output_fidelity": {"status": "PASS", "evidence": "输出只承载 Director Core"},
+    "performance_readability": {"status": "N/A", "evidence": "本例没有关键人物表演信息"}
+  },
+  "output": {
+    "adapter": "image-generation",
+    "operation": "EDIT",
+    "artistic_core": [
+      "原机位",
+      "原焦段与透视",
+      "原背景与光向"
+    ],
+    "execution_variables": [
+      "人物占画面比例"
+    ],
+    "non_negotiable_results": [
+      "只有人物尺度变化"
+    ]
+  }
+}

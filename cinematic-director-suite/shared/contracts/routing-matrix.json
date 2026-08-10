@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "routes": [
+    {"intent": "电影构图、机位、焦段、镜头语言、空间、尺度、光线或视觉节奏", "required": ["cinematic-composition-director"], "optional": [], "forbidden": ["dialogue-emotion-director", "jimeng-seedance-director"], "priority": 1},
+    {"intent": "人物可见情绪、表情、眼神、呼吸、手势或身体反应", "required": ["emotion-to-performance"], "optional": ["cinematic-composition-director"], "forbidden": ["dialogue-emotion-director", "jimeng-seedance-director"], "priority": 1},
+    {"intent": "一句台词、旁白或画外音应该怎么说", "required": ["dialogue-emotion-director"], "optional": ["emotion-to-performance"], "forbidden": ["jimeng-seedance-director"], "priority": 1},
+    {"intent": "把已批准镜头或合法 Director Package 转成即梦/Seedance 提示词", "required": ["jimeng-seedance-director"], "optional": [], "forbidden": [], "priority": 1},
+    {"intent": "跨两个以上专业域的完整电影镜头或最终平台交付", "required": ["cinematic-director"], "optional": ["cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"], "forbidden": [], "priority": 0},
+    {"intent": "只调整可见表演且锁定镜头、构图与光线", "required": ["emotion-to-performance"], "optional": [], "forbidden": ["cinematic-composition-director", "jimeng-seedance-director"], "priority": 0},
+    {"intent": "只改变摄影机字段且保持表演与声音", "required": ["cinematic-composition-director"], "optional": [], "forbidden": ["emotion-to-performance", "dialogue-emotion-director"], "priority": 0}
+  ]
+}

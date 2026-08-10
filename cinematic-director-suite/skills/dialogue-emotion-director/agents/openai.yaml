@@ -1,0 +1,8 @@
+interface:
+  display_name: "台词情绪声音导演"
+  short_description: "只设计台词的可听声音表演与句内节奏，不修改镜头总节奏"
+  default_prompt: "使用 $dialogue-emotion-director 保持台词原文并设计真实克制的 Voice Core。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

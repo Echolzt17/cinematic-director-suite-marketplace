@@ -1,0 +1,8 @@
+interface:
+  display_name: "情绪转表演"
+  short_description: "将既有情绪转换为可见微表演并保持镜头、空间与光线锁定"
+  default_prompt: "使用 $emotion-to-performance 在不改变构图、摄影机和光向的前提下设计人物可见表演。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true
