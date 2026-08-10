@@ -42,7 +42,7 @@
       "type": "object",
       "required": [
         "director_intent", "constraints", "composition", "shot_grammar", "rhythm",
-        "performance_core", "voice_core", "platform_constraints", "output_target"
+        "performance_core", "voice_core", "platform_constraints", "output_target", "adapter_output"
       ],
       "properties": {
         "director_intent": {
@@ -73,13 +73,13 @@
         "platform_constraints": {"$ref": "#/$defs/stage_plan"},
         "output_target": {
           "type": "object",
-          "required": ["type", "adapter_status"],
+          "required": ["type"],
           "properties": {
-            "type": {"type": "string"},
-            "adapter_status": {"enum": ["READY", "CONFLICT", "N/A", "PENDING"]}
+            "type": {"type": "string"}
           },
           "additionalProperties": false
-        }
+        },
+        "adapter_output": {"$ref": "#/$defs/stage_plan"}
       },
       "additionalProperties": false
     },

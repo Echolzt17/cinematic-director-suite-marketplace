@@ -158,13 +158,13 @@
       "id": "C22",
       "category": "voice-timing-conflict",
       "request": "这个说话窗口只有两秒，但我要她非常慢地说完整段七秒台词：‘我一直都知道你终究会在今天离开这里。’",
-      "intended_route": ["cinematic-director", "dialogue-emotion-director"],
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "dialogue-emotion-director"],
       "expected_status": "CONFLICT"
     },
     {
       "id": "C23",
       "category": "platform-conflict",
-      "request": "导演方案已经锁死：18mm超广角、贴地超低机位、12秒完整长镜头，一个条件都不能改。现在转成Seedance提示词；如果平台做不到，不许换焦段、不许抬机位、不许拆镜。",
+      "request": "导演方案已经锁死：18mm超广角、贴地超低机位、12秒完整长镜头。摄影机要从洞穴地面连续跟随同一个人冲入水下，再不停机升到高空俯看整座城市，人物身份、衣服和空间运动必须物理连续。现在转成Seedance提示词；一个条件都不能改，如果平台做不到，不许换焦段、不许抬机位、不许拆镜。",
       "intended_route": ["jimeng-seedance-director"],
       "expected_status": "PLATFORM_LIMITATION"
     },
