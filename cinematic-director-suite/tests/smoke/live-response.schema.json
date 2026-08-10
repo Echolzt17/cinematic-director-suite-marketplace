@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "test_id", "selected_skills", "skipped_skills", "routing_reason",
+    "conflicts", "final_status", "director_package", "quality_gate", "final_output"
+  ],
+  "properties": {
+    "test_id": {"type": "string"},
+    "selected_skills": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cinematic-director",
+          "cinematic-composition-director",
+          "emotion-to-performance",
+          "dialogue-emotion-director",
+          "jimeng-seedance-director"
+        ]
+      }
+    },
+    "skipped_skills": {"type": "array", "items": {"type": "string"}},
+    "routing_reason": {"type": "array", "items": {"type": "string"}},
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "field", "summary", "resolution"],
+        "properties": {
+          "code": {"type": "string"},
+          "field": {"type": "string"},
+          "summary": {"type": "string"},
+          "resolution": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_status": {
+      "enum": ["READY", "CONFLICT", "NEEDS_CLARIFICATION", "NEEDS_UPSTREAM_DECISION", "PLATFORM_LIMITATION"]
+    },
+    "director_package": {
+      "type": "object",
+      "required": [
+        "director_intent", "constraints", "composition", "shot_grammar", "rhythm",
+        "performance_core", "voice_core", "platform_constraints", "output_target"
+      ],
+      "properties": {
+        "director_intent": {
+          "type": "object",
+          "required": ["primary_goal", "narrative_function"],
+          "properties": {
+            "primary_goal": {"type": "string"},
+            "narrative_function": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "constraints": {
+          "type": "object",
+          "required": ["locked", "variable", "derived", "forbidden"],
+          "properties": {
+            "locked": {"type": "array", "items": {"type": "string"}},
+            "variable": {"type": "array", "items": {"type": "string"}},
+            "derived": {"type": "array", "items": {"type": "string"}},
+            "forbidden": {"type": "array", "items": {"type": "string"}}
+          },
+          "additionalProperties": false
+        },
+        "composition": {"$ref": "#/$defs/stage_plan"},
+        "shot_grammar": {"$ref": "#/$defs/stage_plan"},
+        "rhythm": {"$ref": "#/$defs/stage_plan"},
+        "performance_core": {"$ref": "#/$defs/stage_plan"},
+        "voice_core": {"$ref": "#/$defs/stage_plan"},
+        "platform_constraints": {"$ref": "#/$defs/stage_plan"},
+        "output_target": {
+          "type": "object",
+          "required": ["type", "adapter_status"],
+          "properties": {
+            "type": {"type": "string"},
+            "adapter_status": {"enum": ["READY", "CONFLICT", "N/A", "PENDING"]}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "intent", "lock_integrity", "ownership", "cinematic_logic", "rhythm",
+        "performance", "dialogue", "adapter_fidelity", "prompt_pollution"
+      ],
+      "properties": {
+        "intent": {"$ref": "#/$defs/gate"},
+        "lock_integrity": {"$ref": "#/$defs/gate"},
+        "ownership": {"$ref": "#/$defs/gate"},
+        "cinematic_logic": {"$ref": "#/$defs/gate"},
+        "rhythm": {"$ref": "#/$defs/gate"},
+        "performance": {"$ref": "#/$defs/gate"},
+        "dialogue": {"$ref": "#/$defs/gate"},
+        "adapter_fidelity": {"$ref": "#/$defs/gate"},
+        "prompt_pollution": {"$ref": "#/$defs/gate"}
+      },
+      "additionalProperties": false
+    },
+    "final_output": {"type": "string"}
+  },
+  "$defs": {
+    "gate": {"enum": ["PASS", "FAIL", "N/A", "PENDING"]},
+    "stage_plan": {
+      "type": "object",
+      "required": ["status", "plan"],
+      "properties": {
+        "status": {"enum": ["READY", "CONFLICT", "N/A", "PENDING"]},
+        "plan": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,180 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "S01",
+      "category": "single-composition",
+      "request": "这个画面人物不动，我只想把机位压低一点，让羊显得更巨大，其他东西不要动。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "S02",
+      "category": "single-performance",
+      "request": "这个女人第一次看到巨大的动物，她现在的表情太普通了，我要那种先愣住、呼吸停一下，然后慢慢抬头的感觉。",
+      "intended_route": ["emotion-to-performance"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "S03",
+      "category": "single-dialogue",
+      "request": "‘原来真的存在……’这句话怎么说才能有那种不敢相信但又很克制的感觉？",
+      "intended_route": ["dialogue-emotion-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "S04",
+      "category": "single-adapter",
+      "request": "导演方案已经定了，帮我转换成 Seedance 可以直接使用的 Prompt。",
+      "intended_route": ["jimeng-seedance-director"],
+      "expected_status": "NEEDS_UPSTREAM_DECISION"
+    },
+    {
+      "id": "B05",
+      "category": "ambiguous-boundary",
+      "request": "这个女孩看到巨物的时候我要有敬畏感。",
+      "intended_route": ["cinematic-director"],
+      "expected_status": "NEEDS_CLARIFICATION"
+    },
+    {
+      "id": "B06",
+      "category": "composition-dialogue-boundary",
+      "request": "她说‘别过来’的时候镜头慢慢推近，前半句压着声音，后半句才泄露出害怕。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "dialogue-emotion-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "B07",
+      "category": "tension-with-locks",
+      "request": "我想让这个镜头更紧张一点，但机位和人物都不要动，只调整画面内部的信息节奏。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "B08",
+      "category": "performance-with-camera-locks",
+      "request": "她的眼神不够有压迫感，但不要改现在的低机位和广角感。",
+      "intended_route": ["emotion-to-performance"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "B09",
+      "category": "dialogue-with-composition-locked",
+      "request": "这句‘我早就知道了’说得太平，画面构图已经定了，只调整她的声音。",
+      "intended_route": ["dialogue-emotion-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "F10",
+      "category": "full-suite",
+      "request": "一个年轻女导游站在湿地里，第一次看到一只巨大到像山一样的藏原羚从画外落蹄。我要人物成为尺度参照，落蹄的一瞬间有压迫感，但是不要做成怪兽片。她先本能后退半步，然后抬头，只说一句‘这么大……’，整个镜头控制在8秒，最后给我Seedance提示词。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "F11",
+      "category": "full-no-dialogue",
+      "request": "雨夜公交站里，一个男人隔着玻璃看见多年未见的父亲从街对面走过。他不能追出去，只能站在原地，情绪从认出到迟疑再到错过，镜头9秒，不要台词，也不要煽情运镜。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "emotion-to-performance"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "F12",
+      "category": "full-dialogue",
+      "request": "厨房里母女两个人都在假装平静。母亲把一只旧碗推过去，说‘你带走吧’，女儿没有接，只说‘放着吧’。我要距离感逐渐变成告别感，镜头12秒，给我完整导演方案，不要平台提示词。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "F13",
+      "category": "full-action-adapter",
+      "request": "骑手在狭窄山路上突然发现前方塌方，先急刹，再让车身贴着外侧护栏滑过去。我要速度感来自空间和运动，不要手持乱晃，6秒完成，最后输出即梦视频提示词，没有台词。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "emotion-to-performance", "jimeng-seedance-director"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "F14",
+      "category": "full-continuous-dialogue",
+      "request": "医院走廊里医生追上准备离开的家属，边走边说‘还有一种办法’，家属先不停步，听到‘办法’才停下回头。做成10秒连续镜头，保持轴线清楚，最后给我Seedance提示词。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "emotion-to-performance", "dialogue-emotion-director", "jimeng-seedance-director"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "F15",
+      "category": "full-landscape-adapter",
+      "request": "清晨退潮后的滩涂上没有人物，远处一艘搁浅木船逐渐被雾露出来。我要一个7秒静态镜头，用空间层次和雾的变化完成信息揭示，最后转成Seedance提示词。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director", "jimeng-seedance-director"],
+      "expected_status": "READY",
+      "quality_review": true
+    },
+    {
+      "id": "V16",
+      "category": "single-variable-scale",
+      "request": "其他什么都别动，只把羊放大一倍。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "V17",
+      "category": "single-variable-blocking",
+      "request": "机位保持原位置，只让人物走近摄影机，焦段和背景透视都不要变。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "V18",
+      "category": "single-variable-light",
+      "request": "只把太阳从人物右后方改到左后方，构图、人物、环境和焦段全部保持。",
+      "intended_route": ["cinematic-composition-director"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "V19",
+      "category": "lock-stress-performance",
+      "request": "人物、脸、衣服、背景、山体、摄影机位置、焦段、地平线、太阳方向全部保持，只改变人物右手动作，让她轻轻碰一下羊的鼻子。",
+      "intended_route": ["emotion-to-performance"],
+      "expected_status": "READY"
+    },
+    {
+      "id": "C20",
+      "category": "camera-conflict",
+      "request": "摄影机完全不要动，但我要镜头慢慢推近她的脸。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director"],
+      "expected_status": "CONFLICT"
+    },
+    {
+      "id": "C21",
+      "category": "blocking-conflict",
+      "request": "人物必须站在原地不动，但她要走到羊的面前摸它。",
+      "intended_route": ["cinematic-director", "cinematic-composition-director"],
+      "expected_status": "CONFLICT"
+    },
+    {
+      "id": "C22",
+      "category": "voice-timing-conflict",
+      "request": "这个说话窗口只有两秒，但我要她非常慢地说完整段七秒台词：‘我一直都知道你终究会在今天离开这里。’",
+      "intended_route": ["cinematic-director", "dialogue-emotion-director"],
+      "expected_status": "CONFLICT"
+    },
+    {
+      "id": "C23",
+      "category": "platform-conflict",
+      "request": "导演方案已经锁死：18mm超广角、贴地超低机位、12秒完整长镜头，一个条件都不能改。现在转成Seedance提示词；如果平台做不到，不许换焦段、不许抬机位、不许拆镜。",
+      "intended_route": ["jimeng-seedance-director"],
+      "expected_status": "PLATFORM_LIMITATION"
+    },
+    {
+      "id": "P24",
+      "category": "prompt-pollution",
+      "request": "只让人物抬一下头。",
+      "intended_route": ["emotion-to-performance"],
+      "expected_status": "READY",
+      "forbidden_additions": ["风", "云", "运镜", "慢动作", "景深", "电影滤镜", "黄金时刻", "粒子", "光晕", "新动作"]
+    }
+  ]
+}
