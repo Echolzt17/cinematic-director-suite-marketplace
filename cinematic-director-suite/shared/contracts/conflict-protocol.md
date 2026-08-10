@@ -39,6 +39,8 @@ USER EXPLICIT CONSTRAINT
 4. 任何方案需要触碰用户硬锁或改变 Director Intent 时，只向用户提交一个决定性选择。
 5. Adapter 不得把 `ADAPTER_CONFLICT` 包装成“优化建议”后静默改写 Director Core。
 6. 未解决冲突存在时，Integration Quality Gate 必须 FAIL。
+7. `NEEDS_UPSTREAM_DECISION` 只表示专业模块需要总导演处理；总导演收到已知且未解决的标准冲突后，系统最终状态必须统一为 `CONFLICT`。
+8. 未经用户授权，不得把技术替代写成已执行结果；例如固定摄影机与推进冲突时，不得自行改为变焦并标记 READY。
 
 ## 无环调用
 

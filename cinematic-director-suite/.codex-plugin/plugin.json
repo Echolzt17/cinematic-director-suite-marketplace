@@ -1,6 +1,6 @@
 {
   "name": "cinematic-director-suite",
-  "version": "1.0.0",
+  "version": "1.0.0+codex.20260810114749",
   "description": "Modular AI cinematic directing workflow with routed composition, visible performance, dialogue voice, and Seedance execution adaptation.",
   "author": {
     "name": "Cinematic Director Suite"
@@ -12,7 +12,10 @@
     "longDescription": "Routes film-directing tasks through a shared Director Package across composition, visible performance, dialogue voice, and Jimeng/Seedance execution adapters while preserving locks and ownership boundaries.",
     "developerName": "Cinematic Director Suite",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
     "defaultPrompt": [
       "Design a complete cinematic shot and route only the required directing modules.",
       "Audit this shot for camera, performance, dialogue, and platform conflicts.",

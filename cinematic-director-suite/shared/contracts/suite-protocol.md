@@ -6,6 +6,8 @@
 2. 跨两个以上专业域、要求完整镜头设计、或需要从导演设计到平台成稿时，先使用 `cinematic-director`。
 3. 没有人物关键表演时跳过 performance；没有台词时跳过 dialogue；输出目标不是即梦/Seedance 时跳过 adapter。
 4. 已有合法 Director Package 且只需平台转换时直接进入 adapter。
+5. 只有抽象感受、没有明确构图或人物表演承载通道时，使用总导演做一次路由澄清，不自动触发 performance。
+6. 同一字段存在互斥硬要求时，即使只有一个专业 Owner，也由总导演登记冲突并调用该 Owner 审计；不得通过未授权替代静默消解。
 
 ## Suite Mode
 

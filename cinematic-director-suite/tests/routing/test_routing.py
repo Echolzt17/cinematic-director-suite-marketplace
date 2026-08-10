@@ -64,6 +64,34 @@ class RoutingTests(unittest.TestCase):
         )
         self.assertEqual("LOCKED", route["locks"]["performance_core"])
 
+    def test_r8_abstract_affect_without_channel_routes_to_clarification(self) -> None:
+        self.assert_route(
+            "这个女孩看到巨物的时候我要有敬畏感。",
+            ["cinematic-director"],
+        )
+
+    def test_r9_camera_motion_conflict_uses_orchestrator_and_owner(self) -> None:
+        self.assert_route(
+            "摄影机完全不要动，但我要镜头慢慢推近她的脸。",
+            ["cinematic-director", "cinematic-composition-director"],
+        )
+
+    def test_r10_blocking_conflict_uses_orchestrator_and_owner(self) -> None:
+        self.assert_route(
+            "人物必须站在原地不动，但她要走到羊的面前摸它。",
+            ["cinematic-director", "cinematic-composition-director"],
+        )
+
+    def test_r11_voice_window_conflict_calls_visual_and_voice_owners(self) -> None:
+        self.assert_route(
+            "这个说话窗口只有两秒，但我要她非常慢地说完整段七秒台词。",
+            [
+                "cinematic-director",
+                "cinematic-composition-director",
+                "dialogue-emotion-director",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

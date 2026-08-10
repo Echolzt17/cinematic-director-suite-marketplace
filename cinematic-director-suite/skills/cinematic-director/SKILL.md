@@ -1,6 +1,6 @@
 ---
 name: cinematic-director
-description: 作为 Cinematic Director Suite 的总导演、路由器与系统质量控制器，协调电影构图、可见人物表演、台词声音表演和即梦/Seedance执行适配。用于一个请求跨越两个以上专业层、要求完整电影镜头或镜头组设计、需要建立/验证 Director Package、处理跨 Skill 冲突、执行端到端导演工作流，或要求从导演方案一直交付到 Seedance Prompt 时。纯构图、纯人物表演、纯台词说法或已有合法 Director Package 的单纯平台转换应直接使用对应专业 Skill，不为“流程完整”无意义调用全部模块。
+description: 作为 Cinematic Director Suite 的总导演、路由器与系统质量控制器，协调电影构图、可见人物表演、台词声音表演和即梦/Seedance执行适配。用于一个请求跨越两个以上专业层、要求完整电影镜头或镜头组设计、需要建立/验证 Director Package、处理跨 Skill 或用户硬约束冲突、执行端到端导演工作流，或要求从导演方案一直交付到 Seedance Prompt 时；也用于用户只给出“敬畏、紧张、压迫”等抽象感受而未说明应由构图还是人物表演承担，或同一字段出现“摄影机不动但推进”“人物原地不动但走近”等互斥要求时。纯构图、纯人物表演、纯台词说法或已有合法 Director Package 的单纯平台转换应直接使用对应专业 Skill，不为“流程完整”无意义调用全部模块。
 ---
 
 # Cinematic Director
@@ -35,6 +35,10 @@ python ../../shared/schemas/validate_director_package.py package.json
 - 已有 Director Package 的即梦/Seedance模型约束、资产绑定、绝对时间和格式：`$jimeng-seedance-director`。
 
 一个请求跨两个以上专业域，或要求完整电影镜头并交付平台成稿时，由本 Skill 建立 Suite Mode。纯单域请求直接交给该专业 Skill；不要让未使用模块“已检查”来凑齐流程。
+
+只有抽象感受、没有明确承载通道时，不要看到情绪词就自动调用 Performance，也不要看到巨物、空间等语境词就自动调用 Composition。先由本 Skill 返回一次 `NEEDS_CLARIFICATION`，只问该感受主要通过“画面/镜头关系”还是“人物可见表演”成立。
+
+同一字段存在物理互斥或硬锁冲突时，即使只涉及一个专业域，也由本 Skill 建立冲突协调并调用该字段 Owner 做审计。不得为了得到可执行结果而把“推进”静默改成“变焦”、把“原地”改成“由别人靠近”，或用任何未授权替代自动消解冲突。
 
 ## 第二步：初始化 Director Package
 
@@ -78,6 +82,8 @@ cinematic-director
 `USER EXPLICIT CONSTRAINT > LOCK MAP > DIRECTOR INTENT > DIRECTOR CORE > PERFORMANCE CORE > VOICE CORE > PLATFORM ADAPTER`
 
 专业 Skill 返回冲突时，把 proposal 登记到顶层 `conflicts`，由正确 Owner 决策。优先选择 `SIMPLIFY / SPLIT SHOT / CHANGE IMPLEMENTATION`；会触碰用户硬锁或 Director Intent 时，停止并只提出一个决定性选择。后调用模块不得覆盖前一个 Owner。
+
+专业模块的 `NEEDS_UPSTREAM_DECISION` 是模块交接信号，不是存在已知冲突时的系统最终状态。只要顶层仍有未解决的 `DIRECTOR_CONFLICT / PERFORMANCE_CONFLICT / VOICE_TIMING_CONFLICT / ADAPTER_CONFLICT / PLATFORM_LIMITATION / LOCK_CONFLICT / ROUTING_CONFLICT`，系统最终状态统一为 `CONFLICT`，不得标记 `READY` 或用替代方案伪装完成。冲突 code 必须使用合同允许值，不创建场景专属 code。
 
 ## 第五步：Integration Quality Gate
 

@@ -1,6 +1,6 @@
 ---
 name: emotion-to-performance
-description: 将已确定的情绪、剧情触发与人物状态转换为克制、真实、连续且可执行的可见表演，包括视线、面部、头部、可见呼吸、肩颈、手部、身体重心、物理反应与 Performance Micro Timing。用于用户明确询问人物怎样表演、怎样反应、表情/眼神/肢体如何变化，或 Cinematic Director Suite 已提供 Director Intent、Shot Grammar、Visual Rhythm、Blocking 与 Character State 并要求生成 Performance Core 时；也用于修复夸张、同步复制、僵硬、无反应或跨镜情绪重置。不得修改摄影机、焦段、构图、场景几何、光向、Spatial Blocking、Director Intent 或 Visual Rhythm；纯镜头设计使用 cinematic-composition-director，跨层完整任务由 cinematic-director 编排。
+description: 将已确定的情绪、剧情触发与人物状态转换为克制、真实、连续且可执行的可见表演，包括视线、面部、头部、可见呼吸、肩颈、手部、身体重心、物理反应与 Performance Micro Timing。用于用户明确询问人物怎样表演、怎样反应、表情/眼神/肢体如何变化，或 Cinematic Director Suite 已提供 Director Intent、Shot Grammar、Visual Rhythm、Blocking 与 Character State 并要求生成 Performance Core 时；也用于修复夸张、同步复制、僵硬、无反应或跨镜情绪重置。单独出现“敬畏、紧张、压迫”等抽象感受且未说明由人物可见反应承担时不自动触发，由 cinematic-director 澄清构图或表演通道。不得修改摄影机、焦段、构图、场景几何、光向、Spatial Blocking、Director Intent 或 Visual Rhythm；纯镜头设计使用 cinematic-composition-director，跨层完整任务由 cinematic-director 编排。
 ---
 
 # 情绪转表演
@@ -9,7 +9,7 @@ description: 将已确定的情绪、剧情触发与人物状态转换为克制�
 
 把剧情中的情绪意图翻译为镜头能够看到、人物身体能够完成、生成模型能够执行的真人表演。在用户最新要求、剧情事实、正式资产、世界站位和物理实景光源之下，本 skill 对人物可见表演字段拥有最终解释权；不改写剧情立场、人物关系、对白、台词声音表演、机位、构图、世界站位、叙事动作终点、光源或最终平台格式。用户提供对白时保持原文，只设计与对白前后及说话过程同步的可见呼吸、动作停顿、视线和身体行为；句内声音停顿、可听气息、语速、重音、音高和句尾交给台词情绪声音 skill。用户未提供对白时不得自行补写台词。
 
-将显性情绪词与情境隐含反应都视为触发信号。情境足够清楚时直接补足反应；若不同理解会改变人物立场或剧情含义，先询问用户。
+只有当用户明确把感受落在人物、询问人物怎样反应，或上游已指定 Performance Core 职责时，才把显性情绪词与情境隐含反应视为表演触发。若用户只要求镜头“有敬畏、紧张、压迫等感觉”而没有指定人物可见通道，表演与构图都可能成立，返回 `NEEDS_UPSTREAM_DECISION` 由总导演做一次路由澄清，不自行认领。
 
 ## 调用模式与输入合同
 

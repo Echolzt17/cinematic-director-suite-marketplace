@@ -16,6 +16,10 @@ ADAPTER_RE = re.compile(r"即梦|Seedance", re.IGNORECASE)
 ALREADY_APPROVED_RE = re.compile(r"已经确定|已确定|已批准|Director Package|转换成|转成")
 FULL_RE = re.compile(r"完整设计|完整导演|从.*设计.*到|最后给我|最终给我|端到端")
 PERFORMANCE_FOCUS_RE = re.compile(r"怎么表演|如何表演|应该怎么反应|该怎么反应")
+ABSTRACT_AFFECT_RE = re.compile(r"敬畏感|紧张感|压迫感|疏离感|恐惧感|悲伤感|有敬畏|更紧张|更压迫")
+CAMERA_CONFLICT_RE = re.compile(r"摄影机.*(?:不动|不要动).*(?:推进|推近)|(?:推进|推近).*(?:摄影机.*(?:不动|不要动)|固定机位)")
+BLOCKING_CONFLICT_RE = re.compile(r"人物.*(?:原地不动|不能动).*(?:走到|走近|靠近)|(?:走到|走近|靠近).*人物.*(?:原地不动|不能动)")
+VOICE_TIMING_CONFLICT_RE = re.compile(r"(?:窗口|时长).*?[一二两三四五六七八九十\d]+秒.*?[一二两三四五六七八九十\d]+秒.*?台词|[一二两三四五六七八九十\d]+秒.*(?:窗口|时长).*(?:慢|完整).*[一二两三四五六七八九十\d]+秒")
 EXPLICIT_COMPOSITION_CONTROL_RE = re.compile(
     r"构图|机位|摄影机|镜头角度|焦段|透视|景别|分镜|视觉节奏|空间关系|光线|运镜"
 )
@@ -27,6 +31,34 @@ def route_request(text: str) -> dict[str, Any]:
     performance = bool(PERFORMANCE_RE.search(text))
     dialogue = bool(DIALOGUE_RE.search(text))
     adapter = bool(ADAPTER_RE.search(text))
+    route_conflict = bool(CAMERA_CONFLICT_RE.search(text) or BLOCKING_CONFLICT_RE.search(text))
+    voice_timing_conflict = bool(VOICE_TIMING_CONFLICT_RE.search(text))
+    ambiguous_affect = bool(
+        ABSTRACT_AFFECT_RE.search(text)
+        and not PERFORMANCE_FOCUS_RE.search(text)
+        and not EXPLICIT_COMPOSITION_CONTROL_RE.search(text)
+        and not re.search(r"表情|眼神|呼吸|肩|手|姿态|动作|怎么反应|怎么表演", text)
+    )
+
+    if ambiguous_affect:
+        return {
+            "mode": "SUITE",
+            "skills": ["cinematic-director"],
+            "forbidden": [
+                "cinematic-composition-director",
+                "dialogue-emotion-director",
+                "emotion-to-performance",
+                "jimeng-seedance-director",
+            ],
+            "locks": {},
+            "output_target": "DIRECTOR_PLAN",
+        }
+
+    if route_conflict:
+        composition = True
+    if voice_timing_conflict:
+        composition = True
+        dialogue = True
 
     if re.search(r"无台词|没有台词|不含台词|纯画面", text):
         dialogue = False
@@ -62,7 +94,7 @@ def route_request(text: str) -> dict[str, Any]:
         composition = True
 
     domains = sum((composition, performance, dialogue, adapter))
-    suite = full_request or domains >= 2
+    suite = full_request or route_conflict or voice_timing_conflict or domains >= 2
     skills: list[str] = []
     if suite:
         skills.append("cinematic-director")
