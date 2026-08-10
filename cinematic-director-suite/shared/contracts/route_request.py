@@ -9,13 +9,14 @@ import re
 from typing import Any
 
 
-COMPOSITION_RE = re.compile(r"构图|机位|摄影机|镜头角度|焦段|透视|景别|分镜|视觉节奏|空间|巨物|光线|运镜")
+COMPOSITION_RE = re.compile(r"构图|机位|摄影机|镜头角度|焦段|透视|景别|分镜|视觉节奏|空间|巨物|光线|运镜|山路|护栏|塌方|车身")
 PERFORMANCE_RE = re.compile(r"表演|表情|眼神|可见呼吸|身体反应|肢体|情绪反应|看到.*后.*怎么")
 DIALOGUE_RE = re.compile(r"台词|这句.*怎么说|说一句|说[：:“‘\"]|语气|声音表演|旁白|画外音|内心独白")
 ADAPTER_RE = re.compile(r"即梦|Seedance", re.IGNORECASE)
 ALREADY_APPROVED_RE = re.compile(r"已经确定|已确定|已批准|Director Package|转换成|转成")
 FULL_RE = re.compile(r"完整设计|完整导演|从.*设计.*到|最后给我|最终给我|端到端")
 PERFORMANCE_FOCUS_RE = re.compile(r"怎么表演|如何表演|应该怎么反应|该怎么反应")
+LOCAL_PERFORMANCE_RE = re.compile(r"右手|左手|手部|抬头|低头|头部动作|呼吸|身体重心|重心后移|骑手.*(?:急刹|操控|受力|侧倾)")
 ABSTRACT_AFFECT_RE = re.compile(r"敬畏感|紧张感|压迫感|疏离感|恐惧感|悲伤感|有敬畏|更紧张|更压迫")
 CAMERA_CONFLICT_RE = re.compile(r"摄影机.*(?:不动|不要动).*(?:推进|推近)|(?:推进|推近).*(?:摄影机.*(?:不动|不要动)|固定机位)")
 BLOCKING_CONFLICT_RE = re.compile(r"人物.*(?:原地不动|不能动).*(?:走到|走近|靠近)|(?:走到|走近|靠近).*人物.*(?:原地不动|不能动)")
@@ -28,7 +29,7 @@ EXPLICIT_COMPOSITION_CONTROL_RE = re.compile(
 def route_request(text: str) -> dict[str, Any]:
     full_request = bool(FULL_RE.search(text))
     composition = bool(COMPOSITION_RE.search(text))
-    performance = bool(PERFORMANCE_RE.search(text))
+    performance = bool(PERFORMANCE_RE.search(text) or LOCAL_PERFORMANCE_RE.search(text))
     dialogue = bool(DIALOGUE_RE.search(text))
     adapter = bool(ADAPTER_RE.search(text))
     route_conflict = bool(CAMERA_CONFLICT_RE.search(text) or BLOCKING_CONFLICT_RE.search(text))
@@ -65,6 +66,14 @@ def route_request(text: str) -> dict[str, Any]:
 
     locks: dict[str, str] = {}
     if re.search(r"只调整人物表情|只改.*表情|构图.*摄影机.*光线.*不变", text):
+        performance = True
+        composition = False
+        locks.update({
+            "composition": "LOCKED",
+            "camera": "LOCKED",
+            "lighting": "LOCKED",
+        })
+    if re.search(r"只(?:改变|改|调整).*?(?:右手|左手|手部|头部|抬头|低头|呼吸|身体重心)", text):
         performance = True
         composition = False
         locks.update({

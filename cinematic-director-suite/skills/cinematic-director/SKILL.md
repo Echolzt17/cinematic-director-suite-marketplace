@@ -40,6 +40,8 @@ python ../../shared/schemas/validate_director_package.py package.json
 
 同一字段存在物理互斥或硬锁冲突时，即使只涉及一个专业域，也由本 Skill 建立冲突协调并调用该字段 Owner 做审计。不得为了得到可执行结果而把“推进”静默改成“变焦”、把“原地”改成“由别人靠近”，或用任何未授权替代自动消解冲突。
 
+完整动作镜头中，只要人物或骑手需要手部操作、受力反应、身体重心变化或局部肢体执行，就必须调用 `emotion-to-performance`；构图层仍拥有人物/载具的世界路径和接触终点。没有情绪词不等于没有 Performance 字段。纯局部手、头、呼吸或身体重心修改直接路由 Performance，不因请求中列出被锁定的摄影机、背景或光线而误调 Composition。
+
 ## 第二步：初始化 Director Package
 
 按 [Director Package Contract](../../shared/director-package/contract.md) 建立固定结构：登记 PROJECT、SCENE、SHOT、用户原始事实、OUTPUT_TARGET 与初始路由；专业字段先设 `PENDING / N/A`，不得由总导演预写专业结论。

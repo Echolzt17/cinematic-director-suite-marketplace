@@ -92,6 +92,24 @@ class RoutingTests(unittest.TestCase):
             ],
         )
 
+    def test_r12_locked_right_hand_change_is_performance_only(self) -> None:
+        route = self.assert_route(
+            "人物、背景、摄影机和光线全部保持，只改变人物右手动作。",
+            ["emotion-to-performance"],
+        )
+        self.assertEqual("LOCKED", route["locks"]["camera"])
+
+    def test_r13_action_shot_routes_rider_body_execution_to_performance(self) -> None:
+        self.assert_route(
+            "骑手在山路急刹后贴着护栏滑过，6秒完成，最后输出即梦提示词，没有台词。",
+            [
+                "cinematic-director",
+                "cinematic-composition-director",
+                "emotion-to-performance",
+                "jimeng-seedance-director",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

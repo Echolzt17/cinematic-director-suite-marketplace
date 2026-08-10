@@ -1,6 +1,6 @@
 ---
 name: cinematic-composition-director
-description: 以电影导演与摄影指导的决策流程设计、诊断、评分和重构电影画面与镜头，并产出平台无关 Director Core。用于用户明确要求电影构图、空间调度、景别、机位、焦段、透视、镜头语言、摄影机运动、视觉叙事、Visual Rhythm、分镜、巨物尺度、物理光影、连续性、单变量修改或锁定审计时。只问人物怎样表演时使用 emotion-to-performance，只问台词怎样说时使用 dialogue-emotion-director；跨越两个以上专业层，同一 Camera、Motion、Blocking 字段存在互斥硬要求，或既定说话窗口与台词声音所需时长互斥时，由 cinematic-director 编排并使用本 Skill 审计 Visual Rhythm。本 Skill 不把“推进”擅自改成“变焦”等未授权替代，不细化人物微表演、不设计台词声音、不编译 Seedance Prompt，也不用于宣传片、广告、纪录片、社交媒体或通用短视频生产。
+description: 以电影导演与摄影指导的决策流程设计、诊断、评分和重构电影画面与镜头，并产出平台无关 Director Core。用于用户明确要求电影构图、空间调度、景别、机位、焦段、透视、镜头语言、摄影机运动、视觉叙事、Visual Rhythm、分镜、巨物尺度、物理光影、连续性、导演字段单变量修改或锁定审计时。空间 Blocking 只拥有人物的世界位置、路线、距离和接触终点；右手、头部、呼吸、身体重心、骑手操作等局部身体执行属于 emotion-to-performance，即使没有情绪词也不得由本 Skill 认领。只问台词怎样说时使用 dialogue-emotion-director；跨越两个以上专业层，同一 Camera、Motion、Blocking 字段存在互斥硬要求，或既定说话窗口与台词声音所需时长互斥时，由 cinematic-director 编排并使用本 Skill 审计 Visual Rhythm。本 Skill 不把“推进”擅自改成“变焦”等未授权替代，不细化人物微表演、不设计台词声音、不编译 Seedance Prompt，也不用于宣传片、广告、纪录片、社交媒体或通用短视频生产。
 ---
 
 # Movie Director Skill v2
@@ -10,6 +10,8 @@ description: 以电影导演与摄影指导的决策流程设计、诊断、评�
 把具体画面需求转化为稳定、可审计、可执行的电影导演决策。先压缩导演意图与锁定变量，再设计构图、镜头语法和视觉节奏，最后才适配输出平台。
 
 只把用户已给出的剧情、角色、资产与关系变成画面。不要新增人物、对白、冲突、道具、事件结果或人物立场。不要把任务扩展成宣传片、广告、纪录片、社交媒体或通用短视频生成器。
+
+`Spatial Blocking` 只决定人物或载具在世界中的位置、路径、距离、朝向与接触终点。人物如何用手完成接触、头部怎样移动、急刹时身体怎样受力或重心怎样转移属于 `Performance Core`；本 Skill 只能把这些字段标为待 Performance Owner 完成，不能为了补齐镜头动作自行写入。
 
 不要输出隐藏思维过程。需要解释或审计时，只输出本流程定义的结构化决策产物、证据和结论。
 

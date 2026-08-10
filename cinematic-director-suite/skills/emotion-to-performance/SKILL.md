@@ -1,6 +1,6 @@
 ---
 name: emotion-to-performance
-description: 将已确定的情绪、剧情触发与人物状态转换为克制、真实、连续且可执行的可见表演，包括视线、面部、头部、可见呼吸、肩颈、手部、身体重心、物理反应与 Performance Micro Timing。用于用户明确询问人物怎样表演、怎样反应、表情/眼神/肢体如何变化，或 Cinematic Director Suite 已提供 Director Intent、Shot Grammar、Visual Rhythm、Blocking 与 Character State 并要求生成 Performance Core 时；也用于修复夸张、同步复制、僵硬、无反应或跨镜情绪重置。单独出现“敬畏、紧张、压迫”等抽象感受且未说明由人物可见反应承担时不自动触发，由 cinematic-director 澄清构图或表演通道。不得修改摄影机、焦段、构图、场景几何、光向、Spatial Blocking、Director Intent 或 Visual Rhythm；纯镜头设计使用 cinematic-composition-director，跨层完整任务由 cinematic-director 编排。
+description: 将已确定的情绪、剧情触发与人物状态转换为克制、真实、连续且可执行的可见表演，包括视线、面部、头部、可见呼吸、肩颈、手部、身体重心、物理反应与 Performance Micro Timing。用于用户明确询问人物怎样表演、怎样反应、表情/眼神/肢体如何变化，或只修改人物右手、头部、呼吸、身体重心等局部身体动作；人物操作车辆、急刹、受力或接触对象时，即使没有情绪词，肢体执行与身体重心仍由本 Skill 拥有。Cinematic Director Suite 已提供 Director Intent、Shot Grammar、Visual Rhythm、Blocking 与 Character State 并要求生成 Performance Core 时也使用；也用于修复夸张、同步复制、僵硬、无反应或跨镜情绪重置。单独出现“敬畏、紧张、压迫”等抽象感受且未说明由人物可见反应承担时不自动触发，由 cinematic-director 澄清构图或表演通道。不得修改摄影机、焦段、构图、场景几何、光向、Spatial Blocking、Director Intent 或 Visual Rhythm；纯镜头设计使用 cinematic-composition-director，跨层完整任务由 cinematic-director 编排。
 ---
 
 # 情绪转表演
