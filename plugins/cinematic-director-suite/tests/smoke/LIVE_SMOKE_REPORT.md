@@ -1,5 +1,7 @@
 # Cinematic Director Suite — Live Runtime Smoke Report
 
+> Historical pre-cleanup report for the runtime build that became `v1.0.0-beta.1`. Release Hardening removed the legacy global Skills, repackaged the same director core, and reran the full 24 + 5 live matrix successfully. See the repository-level `RELEASE_NOTES.md` for the final release state.
+
 Date: 2026-08-10  
 Runtime: installed local Codex Plugin, fresh ephemeral `codex exec` session per case  
 Plugin version: `1.0.0+codex.20260810122912`

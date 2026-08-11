@@ -61,15 +61,16 @@ class StandaloneAndPluginRegressionTests(unittest.TestCase):
                     resolved = (source.parent / target).resolve()
                     self.assertTrue(resolved.exists(), f"{source}: {target}")
 
-    def test_no_hard_coded_old_workspace_paths(self) -> None:
+    def test_no_hard_coded_absolute_paths(self) -> None:
         offenders = []
         this_test = Path(__file__).resolve()
+        windows_absolute = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]")
         for path in PLUGIN_ROOT.rglob("*"):
             if path.is_file() and path.suffix.lower() in {".md", ".json", ".yaml", ".py"}:
                 if path.resolve() == this_test:
                     continue
                 text = path.read_text(encoding="utf-8")
-                if "D:/Tools/CodeX" in text or "D:\\Tools\\CodeX" in text:
+                if windows_absolute.search(text):
                     offenders.append(str(path))
         self.assertEqual([], offenders)
 

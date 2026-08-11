@@ -1,0 +1,20 @@
+{
+  "name": "cinematic-director-suite",
+  "interface": {
+    "displayName": "Cinematic Director Suite"
+  },
+  "plugins": [
+    {
+      "name": "cinematic-director-suite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cinematic-director-suite"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

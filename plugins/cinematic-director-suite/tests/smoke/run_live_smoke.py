@@ -46,7 +46,11 @@ def run_case(case: dict[str, Any], output_dir: Path, session_root: Path) -> dict
         f"\n\nSMOKE_ID: {case_id}\nUSER REQUEST:\n{case['request']}"
     )
     command = [
-        "codex.cmd", "exec", "-c", "model_providers.custom.supports_websockets=false",
+        "codex.cmd", "exec", "-c",
+        (
+            'model_providers.custom={name="OpenAI",requires_openai_auth=true,'
+            'supports_websockets=false,wire_api="responses"}'
+        ),
         "--ephemeral", "--skip-git-repo-check",
         "-s", "read-only", "-C", str(session_dir),
         "--output-schema", str(HERE / "live-response.schema.json"),
